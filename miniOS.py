@@ -7,6 +7,7 @@
 # 
 import random
 import time
+import string
 
 # functions
 
@@ -118,6 +119,9 @@ def window():      # after login confirmation
 
         elif command == "1":
             win_application()
+        
+        elif command == "2":
+            tools_opts()
 
         elif command not in winopts.keys():
             invalid_command()
@@ -165,6 +169,31 @@ def win_application():
             invalid_command()
             win_application()
 
+def tools_opts():
+    design()
+
+    for value in tools.values():
+        print(value)
+
+    command = commands()
+
+    while True:
+        design()
+
+        if command == "1":
+            clrter()
+            winbar()
+            print("Starting: Password Strength Checker. . .\n")
+            time.sleep(2)
+            passwordStrengthner()
+
+        elif command == "c":
+            window()
+        
+        elif command not in tools.keys():
+            invalid_command()
+            tools_opts()
+
 def games_opts():
     design()
 
@@ -189,7 +218,6 @@ def games_opts():
             invalid_command()
             win_application()
              
-
 def win_power():
     
     design()
@@ -633,9 +661,14 @@ def conversion_calc():
 
     convstr()
 
-# NumGuess [RPG]
+
 
  # gamefunctions
+  # NumGuess [RPG]
+
+# gamefuntions
+
+    #NumGuess Rpg
 
 def numguess_rpg():
     def logo():
@@ -1222,6 +1255,112 @@ Warning: While choosing choose wisely, after that you can't choose anymore.
             time.sleep(1)
             win_application()
 
+#tools function
+
+    # Password Strength Checker
+
+def passwordStrengthner():
+
+    def length_check(enter):
+        global result1
+        if len(enter) >= 16:
+            result1 = "Strong"
+        elif len(enter) >= 12 or len(enter) > 8:
+            result1 = "Moderate"
+        elif len(enter) <= 8:
+            result1 = "Weak"
+        else:
+            result1 = "Too Weak"
+        
+        return result1
+        
+    def isaldi(enter):
+        global result2
+
+        if any(ch in string.ascii_letters for ch in enter) and any(ch in string.digits for ch in enter):
+            result2 = "Yes"
+        else:
+            result2 = "No"
+
+        return result2
+
+    def letter_check(enter):
+        global result3
+
+        if any(ch in string.ascii_uppercase for ch in enter) and any(ch in string.ascii_lowercase for ch in enter):
+            result3 = "Yes"
+        else:
+            result3 = "No"
+
+        return result3
+
+    def spec_char_check(enter):
+
+        global result4
+
+        if any(char in string.punctuation for char in enter):
+            result4 = "Yes"
+        else:
+            result4 = "No"
+
+        return result4
+
+
+    while True:
+        print("." * 60)
+        enter_passwd = input("\n[?] Enter your password [type 'ext' to quit]: ")
+
+        if enter_passwd == "ext":
+            clrter()
+            winbar()
+            print("\nExiting: Password Strength Checker. . .")
+            time.sleep(1)
+            tools_opts()
+
+        length_check(enter_passwd)
+        letter_check(enter_passwd)
+        isaldi(enter_passwd)
+        spec_char_check(enter_passwd)
+
+        print(f"\n[#] Your password: {enter_passwd}")
+
+        print("-" * 50)
+
+        print("[#] Result: \n")
+        time.sleep(1)
+
+        print(f"[1] Password Length: {result1}")
+        print(f"[2] Letter & Num: {result2}")
+        print(f"[3] UPPER & lower: {result3}")
+        print(f"[4] Special Char: {result4}")
+
+        print("\n[#] Recommendation: \n")
+
+        if result1 == "Weak" or result1 == "Too Weak":
+            print("[!] Use more characters.")
+
+        if result2 == "No":
+            print("[!] Use letters and numbers.")
+
+        if result3 == "No":
+            print("[!] Use UPPERcase and lowercase letters.")
+
+        if result4 == "No":
+            print("[!] Use special character [!,@,#,$,%,....].")
+
+        if result1 == "Moderate" and result2 == "Yes" and result3 == "Yes" and result4 == "Yes":
+            print("\n[#] Note: You can use it 100%. But, most of their websites/apps have")
+            print("          thier own policies. Create password with their policies.\n\n")
+        
+        if result1 == "Strong" and result2 == "Yes" and result3 == "Yes" and result4 == "Yes":
+            print("\n[#] Note: You can use it 100%. But, most of their websites/apps have")
+            print("          thier own policies. Create password with their policies.\n\n")
+
+        if result1 == "Weak" and result2 == "No" and result3 == "No" and result4 == "No":
+            print("\n[#] Note: Not recommending this password.\n\n")
+
+        else:
+            print("\n[#] Note: Not recommending this password.\n\n")    
 #------------------------------------------------------------------------------------------------------------------------------------
 
 # Dictionary
@@ -1234,6 +1373,9 @@ apps = {"1" : "[1] Basic Calculator",
         "2" : "[2] Conversion Calculator",
         "3" : "[3] Games",
         "c" : "\n[c] Close",}
+
+tools = {"1" : "[1] Password Strength Checker",
+         "c" : "\n[c] Close",}
 
 games = {"1" : "[1] numGuess [RPG]",
          "c" : "\n[c] Close",}
